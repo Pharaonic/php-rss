@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Extensions\Media;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
-use Pharaonic\RSS\Support\Xml;
+use Pharaonic\RSS\Writer\Xml;
 use XMLWriter;
 
 /**
@@ -50,7 +52,7 @@ abstract class TextConstruct extends MediaExtension
                 $this->qualifiedName(),
                 'type',
                 $type,
-                [self::TYPE_PLAIN, self::TYPE_HTML]
+                [self::TYPE_PLAIN, self::TYPE_HTML],
             );
         }
 

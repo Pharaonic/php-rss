@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Extensions\Media;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
-use Pharaonic\RSS\Support\Xml;
+use Pharaonic\RSS\Writer\Xml;
 use XMLWriter;
 
 /**
@@ -71,6 +73,26 @@ final class Thumbnail extends MediaExtension
         $this->time = $time === '' ? null : $time;
 
         return $this;
+    }
+
+    public function getUrl(): string
+    {
+        return $this->url;
+    }
+
+    public function getWidth(): ?int
+    {
+        return $this->width;
+    }
+
+    public function getHeight(): ?int
+    {
+        return $this->height;
+    }
+
+    public function getTime(): ?string
+    {
+        return $this->time;
     }
 
     public function write(XMLWriter $writer): void

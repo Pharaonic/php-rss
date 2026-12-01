@@ -2,11 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 8.6.0 - Unreleased
+
+The PHP 8.6 line of the package, with the API of 8.5.1 except for the moved `Support` classes. See [UPGRADE.md](UPGRADE.md).
+
+### Added
+
+- Getters on `Atom\Link`, `Media\Content`, and `Media\Thumbnail`, matching their setters. `Content::isDefault()` is the setter, so its getter is `getIsDefault()`.
 
 ### Changed
 
 - Requires PHP 8.6 (8.7 and newer are not supported on this branch).
+- **Breaking:** the `Pharaonic\RSS\Support` namespace is removed. `Day` and `CloudProtocol` moved to `Pharaonic\RSS\Elements`; `Xml`, `NamespaceRegistry`, and `DateFormatter` moved to `Pharaonic\RSS\Writer`. There are no aliases; see [UPGRADE.md](UPGRADE.md).
+- Every source file declares `strict_types=1`.
+- The test suite runs on Pest, and the code style is checked with Laravel Pint (PER).
 
 ### Compatibility
 

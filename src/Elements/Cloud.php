@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Elements;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
-use Pharaonic\RSS\Support\CloudProtocol;
 
 /**
  * RSS channel <cloud> element: a web service supporting the rssCloud interface.
@@ -59,7 +60,7 @@ final class Cloud
         int $port,
         string $path,
         string $registerProcedure,
-        string $protocol
+        string $protocol,
     ): self {
         return new self($domain, $port, $path, $registerProcedure, $protocol);
     }

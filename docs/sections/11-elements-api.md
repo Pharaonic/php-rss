@@ -26,22 +26,28 @@ Structured elements are small `final` value objects. Each has a static `make()` 
 
 | Class | Create with | Setters |
 | --- | --- | --- |
-| `Atom\Link` | `make(string $href)`, `self(string $href)` | `rel()`, `type()`, `hreflang()`, `title()`, `length(?int)` |
+| `Atom\Link` | `make(string $href)`, `self(string $href)` | `rel()`, `type()`, `hreflang()`, `title()`, `length(?int)`; getters `getHref()`, `getRel()`, `getType()`, `getHreflang()`, `getTitle()`, `getLength()` |
 | `Content\Encoded` | `make(string $content)` | Getter: `getContent()` |
 | `DublinCore\Creator` | `make(string $name)` | Getter: `getName()` |
-| `Media\Content` | `make(string $url)` | `fileSize()`, `type()`, `medium()`, `isDefault()`, `expression()`, `bitrate()`, `duration()`, `width()`, `height()`, `lang()`, `title(?Title)`, `description(?Description)`, `thumbnail(Thumbnail)` |
-| `Media\Thumbnail` | `make(string $url)` | `width()`, `height()`, `time(?string)` |
+| `Media\Content` | `make(string $url)` | `fileSize()`, `type()`, `medium()`, `isDefault()`, `expression()`, `bitrate()`, `duration()`, `width()`, `height()`, `lang()`, `title(?Title)`, `description(?Description)`, `thumbnail(Thumbnail)`; getters `getUrl()`, `getFileSize()`, `getType()`, `getMedium()`, `getIsDefault()`, `getExpression()`, `getBitrate()`, `getDuration()`, `getWidth()`, `getHeight()`, `getLang()`, `getTitle()`, `getDescription()`, `getThumbnails()` |
+| `Media\Thumbnail` | `make(string $url)` | `width()`, `height()`, `time(?string)`; getters `getUrl()`, `getWidth()`, `getHeight()`, `getTime()` |
 | `Media\Title` | `make(string $text)` | `type(?string)`; getters `getText()`, `getType()` |
 | `Media\Description` | `make(string $text)` | `type(?string)`; getters `getText()`, `getType()` |
 
 Each extension namespace has an abstract base class exposing `PREFIX` and `NAMESPACE_URI` constants: `AtomExtension`, `ContentExtension`, `DublinCoreExtension`, and `MediaExtension`.
 
-### Pharaonic\RSS\Support
+### Pharaonic\RSS\Elements Constants
 
 | Class | Members |
 | --- | --- |
 | `Day` | `MONDAY` … `SUNDAY`, `all()`, `isValid(string $day)` |
 | `CloudProtocol` | `XML_RPC`, `SOAP`, `HTTP_POST`, `all()`, `isValid(string $protocol)` |
+
+### Pharaonic\RSS\Writer
+
+| Class | Members |
+| --- | --- |
+| `RssWriter` | `__construct(bool $pretty = true)`, `write(Feed $feed): string` |
 | `DateFormatter` | `format(DateTimeInterface $date)`, e.g. `"Tue, 06 Oct 2026 10:00:00 +0300"` |
 | `Xml` | `isValidText()`, `assertValidText()`, `isNcName()`, `writeElement()`, `writeText()`, `writeAttribute()`, `writeCdata()` |
 | `NamespaceRegistry` | `register(string $prefix, string $uri)`, `has(string $prefix)`, `all()` |

@@ -1,10 +1,10 @@
 # Upgrade Guide
 
-## From 8.5.1 to 8.5.2
+## From 8.5.1 to 8.6.0
 
-8.5.2 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
+8.6.0 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
 
-| 8.5.1 | 8.5.2 |
+| 8.5.1 | 8.6.0 |
 | --- | --- |
 | `Pharaonic\RSS\Support\Day` | `Pharaonic\RSS\Elements\Day` |
 | `Pharaonic\RSS\Support\CloudProtocol` | `Pharaonic\RSS\Elements\CloudProtocol` |
@@ -24,7 +24,7 @@ The package was rebuilt from scratch. The old `RSS` and `RSSItem` classes are go
 
 ### Requirements
 
-- PHP 8.5.
+- PHP 8.6.
 - `ext-xmlwriter` (bundled with most PHP builds).
 
 ### Class and method map

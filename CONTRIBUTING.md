@@ -28,7 +28,7 @@ The package expects formatting, static analysis, tests, Composer validation, and
 ## Package notes
 
 - Add or update tests for every behavior change. Assert on the generated XML (XPath) rather than on getters alone.
-- On `8.5.x`, do not use syntax or APIs added after PHP 8.5.
+- On `8.6.x`, do not use syntax or APIs added after PHP 8.6.
 - New namespaced elements belong in `src/Extensions/` as `Extension` implementations; do not add extension-specific methods to `Feed` or `Item`.
 - Update the documentation in `docs/` and `CHANGELOG.md` when the public API or behavior changes.
 

@@ -1,9 +1,10 @@
 /vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpstan-cache/
 /coverage/
-/.idea/
-/.vscode/
-/phpunit.xml
-/phpcs.xml
-/phpstan.neon
-.phpunit.result.cache
-composer.lock
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

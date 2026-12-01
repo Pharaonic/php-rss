@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Exceptions;
 
 /**
@@ -36,7 +38,7 @@ class InvalidElementException extends RssException
             $element,
             $field,
             implode(', ', $allowed),
-            $value
+            $value,
         ));
     }
 
@@ -51,7 +53,7 @@ class InvalidElementException extends RssException
             'The XML namespace prefix "%s" is already bound to "%s" and cannot also be bound to "%s".',
             $prefix,
             $registeredUri,
-            $conflictingUri
+            $conflictingUri,
         ));
     }
 
@@ -59,7 +61,7 @@ class InvalidElementException extends RssException
     {
         return new self(sprintf(
             'The value of %s contains invalid UTF-8 or characters that are not allowed in XML 1.0.',
-            $context
+            $context,
         ));
     }
 }

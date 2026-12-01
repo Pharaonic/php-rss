@@ -1,76 +1,77 @@
 {
-    "name": "pharaonic/php-rss",
-    "description": "A lightweight and extensible RSS 2.0 feed generator for PHP.",
-    "keywords": [
-        "rss",
-        "rss 2.0",
-        "rss feed",
-        "feed",
-        "feed generator",
-        "syndication",
-        "xml",
-        "atom",
-        "media rss",
-        "podcast",
-        "php"
-    ],
-    "type": "library",
-    "license": "MIT",
-    "homepage": "https://pharaonic.dev/packages/php/rss",
-    "authors": [
-        {
-            "name": "Moamen Eltouny (Raggi)",
-            "email": "raggigroup@gmail.com"
-        }
-    ],
-    "support": {
-        "issues": "https://github.com/Pharaonic/php-rss/issues",
-        "source": "https://github.com/Pharaonic/php-rss",
-        "security": "https://github.com/Pharaonic/php-rss/security/policy"
+  "name": "pharaonic/php-rss",
+  "description": "A lightweight and extensible RSS 2.0 feed generator for PHP.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Moamen Eltouny (Raggi)",
+      "email": "raggigroup@gmail.com"
+    }
+  ],
+  "keywords": [
+    "rss",
+    "rss 2.0",
+    "rss feed",
+    "feed",
+    "feed generator",
+    "syndication",
+    "xml",
+    "atom",
+    "media rss",
+    "podcast",
+    "php"
+  ],
+  "homepage": "https://pharaonic.dev/packages/php/rss",
+  "support": {
+    "docs": "https://pharaonic.dev/packages/php/rss",
+    "issues": "https://github.com/Pharaonic/php-rss/issues",
+    "source": "https://github.com/Pharaonic/php-rss",
+    "security": "https://github.com/Pharaonic/php-rss/security/policy"
+  },
+  "require": {
+    "php": ">=8.5 <8.6",
+    "ext-xmlwriter": "*"
+  },
+  "require-dev": {
+    "ext-dom": "*",
+    "laravel/pint": "^1.20",
+    "pestphp/pest": "^4.0",
+    "phpstan/phpstan": "^2.1.33",
+    "phpunit/phpunit": "^12.5.8"
+  },
+  "autoload": {
+    "psr-4": {
+      "Pharaonic\\RSS\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pharaonic\\RSS\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/pest",
+    "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+    "format": "@php vendor/bin/pint",
+    "format:check": "@php vendor/bin/pint --test",
+    "security": "@composer audit",
+    "check": [
+      "@composer validate --strict",
+      "@format:check",
+      "@analyse",
+      "@test",
+      "@security"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
     },
-    "require": {
-        "php": ">=8.5 <8.6",
-        "ext-xmlwriter": "*"
+    "audit": {
+      "abandoned": "report"
     },
-    "require-dev": {
-        "ext-dom": "*",
-        "phpstan/phpstan": "^2.3",
-        "phpunit/phpunit": "^9.6 || ^13.0",
-        "squizlabs/php_codesniffer": "^3.13 || ^4.0"
-    },
-    "config": {
-        "sort-packages": true
-    },
-    "autoload": {
-        "psr-4": {
-            "Pharaonic\\RSS\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Pharaonic\\RSS\\Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "test": "phpunit",
-        "test:coverage": "phpunit --coverage-text",
-        "lint": "phpcs",
-        "format": "phpcbf",
-        "analyse": "phpstan analyse --memory-limit=512M",
-        "check": [
-            "@lint",
-            "@analyse",
-            "@test"
-        ]
-    },
-    "scripts-descriptions": {
-        "test": "Run the PHPUnit test suite.",
-        "test:coverage": "Run the test suite with a text coverage report (requires PCOV or Xdebug).",
-        "lint": "Check the code style (PSR-12).",
-        "format": "Fix code style violations automatically.",
-        "analyse": "Run PHPStan static analysis.",
-        "check": "Run the code style check, static analysis, and tests."
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "sort-packages": true
+  },
+  "prefer-stable": true
 }

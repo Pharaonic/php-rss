@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Tests;
 
 use DOMDocument;
@@ -8,6 +10,7 @@ use DOMXPath;
 use LibXMLError;
 use Pharaonic\RSS\Contracts\Extension;
 use Pharaonic\RSS\Feed;
+use Pharaonic\RSS\Item;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use XMLWriter;
 
@@ -62,6 +65,11 @@ abstract class TestCase extends BaseTestCase
     protected function feedXpath(Feed $feed): DOMXPath
     {
         return $this->xpath($feed->toXml());
+    }
+
+    protected function itemXpath(Item $item): DOMXPath
+    {
+        return $this->feedXpath($this->minimalFeed()->addItem($item));
     }
 
     /**

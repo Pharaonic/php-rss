@@ -60,7 +60,7 @@ final class Cloud
         int $port,
         string $path,
         string $registerProcedure,
-        string $protocol
+        string $protocol,
     ): self {
         return new self($domain, $port, $path, $registerProcedure, $protocol);
     }

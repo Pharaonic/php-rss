@@ -170,7 +170,7 @@ test('getters expose the configured values', function (): void {
 
 test('empty optional strings are omitted but zero is kept', function (): void {
     $xpath = $this->feedXpath(
-        $this->minimalFeed()->language('')->copyright('0')->generator(null)->rating('')
+        $this->minimalFeed()->language('')->copyright('0')->generator(null)->rating(''),
     );
 
     $this->assertXPathMissing($xpath, '/rss/channel/language');
@@ -216,7 +216,7 @@ test('add items accepts any iterable', function (): void {
 
     $this->assertSame(
         ['From array', 'From iterator', 'From generator'],
-        $this->xpathValues($this->feedXpath($feed), '//item/title')
+        $this->xpathValues($this->feedXpath($feed), '//item/title'),
     );
 });
 
@@ -246,7 +246,7 @@ test('string categories are validated', function (): void {
 
 test('image', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->image(
-        Image::make('https://pharaonic.dev/logo.png')->title('Logo')->link('https://pharaonic.dev/home')
+        Image::make('https://pharaonic.dev/logo.png')->title('Logo')->link('https://pharaonic.dev/home'),
     ));
 
     $this->assertXPathValue('https://pharaonic.dev/logo.png', $xpath, '/rss/channel/image/url');
@@ -256,7 +256,7 @@ test('image', function (): void {
 
 test('cloud', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->cloud(
-        Cloud::make('rpc.example.com', 443, '/notify', '', CloudProtocol::HTTP_POST)
+        Cloud::make('rpc.example.com', 443, '/notify', '', CloudProtocol::HTTP_POST),
     ));
 
     $this->assertXPathValue('http-post', $xpath, '/rss/channel/cloud/@protocol');
@@ -265,7 +265,7 @@ test('cloud', function (): void {
 
 test('text input', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->textInput(
-        TextInput::make('Go', 'Search', 'q', 'https://pharaonic.dev/search')
+        TextInput::make('Go', 'Search', 'q', 'https://pharaonic.dev/search'),
     ));
 
     $this->assertXPathValue('q', $xpath, '/rss/channel/textInput/name');
@@ -284,7 +284,7 @@ test('skip hours', function (): void {
     $this->assertSame([2, 3, 0, 23], $feed->getSkipHours());
     $this->assertSame(
         ['2', '3', '0', '23'],
-        $this->xpathValues($this->feedXpath($feed), '/rss/channel/skipHours/hour')
+        $this->xpathValues($this->feedXpath($feed), '/rss/channel/skipHours/hour'),
     );
 });
 
@@ -309,7 +309,7 @@ test('skip days', function (): void {
     $this->assertSame(['Sunday', 'Saturday'], $feed->getSkipDays());
     $this->assertSame(
         ['Sunday', 'Saturday'],
-        $this->xpathValues($this->feedXpath($feed), '/rss/channel/skipDays/day')
+        $this->xpathValues($this->feedXpath($feed), '/rss/channel/skipDays/day'),
     );
 });
 
@@ -317,7 +317,7 @@ test('skip days rejects unknown days', function (): void {
     $this->expectException(InvalidFeedException::class);
     $this->expectExceptionMessage(
         'An RSS skip day must be one of '
-        . '[Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday], "Funday" given.'
+        . '[Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday], "Funday" given.',
     );
 
     $this->minimalFeed()->skipDay('Funday');
@@ -372,7 +372,7 @@ test('extensions', function (): void {
     $this->assertSame([$self, $hub], $feed->getExtensions());
     $this->assertSame(
         ['self', 'hub'],
-        $this->xpathValues($this->feedXpath($feed), '/rss/channel/atom:link/@rel')
+        $this->xpathValues($this->feedXpath($feed), '/rss/channel/atom:link/@rel'),
     );
 });
 

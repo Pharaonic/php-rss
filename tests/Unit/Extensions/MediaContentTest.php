@@ -37,14 +37,14 @@ test('writes all attributes in order', function (): void {
             ->duration(185)
             ->width(1920)
             ->height(1080)
-            ->lang('en')
+            ->lang('en'),
     );
 
     $this->assertStringContainsString(
         '<media:content url="https://example.com/video.mp4" fileSize="12216320" type="video/mp4" '
         . 'medium="video" isDefault="true" expression="full" bitrate="128" duration="185" '
         . 'width="1920" height="1080" lang="en"/>',
-        $xml
+        $xml,
     );
 });
 
@@ -61,18 +61,18 @@ test('writes nested elements', function (): void {
             ->title(Title::make('Launch video'))
             ->description(Description::make('Behind the scenes'))
             ->thumbnail(Thumbnail::make('https://example.com/1.jpg'))
-            ->thumbnail(Thumbnail::make('https://example.com/2.jpg'))
+            ->thumbnail(Thumbnail::make('https://example.com/2.jpg')),
     );
 
     $this->assertSame(
         ['media:title', 'media:description', 'media:thumbnail', 'media:thumbnail'],
-        $this->childNames($xpath, '/root/media:content')
+        $this->childNames($xpath, '/root/media:content'),
     );
     $this->assertXPathValue('Launch video', $xpath, '/root/media:content/media:title');
     $this->assertXPathValue('Behind the scenes', $xpath, '/root/media:content/media:description');
     $this->assertSame(
         ['https://example.com/1.jpg', 'https://example.com/2.jpg'],
-        $this->xpathValues($xpath, '/root/media:content/media:thumbnail/@url')
+        $this->xpathValues($xpath, '/root/media:content/media:thumbnail/@url'),
     );
 });
 
@@ -142,7 +142,7 @@ test('rejects empty url', function (): void {
 test('rejects unknown medium', function (): void {
     $this->expectException(InvalidElementException::class);
     $this->expectExceptionMessage(
-        'The media:content medium must be one of [image, audio, video, document, executable], "movie" given.'
+        'The media:content medium must be one of [image, audio, video, document, executable], "movie" given.',
     );
 
     Content::make('https://example.com/video.mp4')->medium('movie');
@@ -178,7 +178,7 @@ test('rejects invalid numbers', function (string $setter, int $value, string $me
 
 test('zero is allowed for sizes and durations', function (): void {
     $xpath = $this->extensionXpath(
-        Content::make('https://example.com/live.mp3')->fileSize(0)->bitrate(0)->duration(0)
+        Content::make('https://example.com/live.mp3')->fileSize(0)->bitrate(0)->duration(0),
     );
 
     $this->assertXPathValue('0', $xpath, '/root/media:content/@fileSize');

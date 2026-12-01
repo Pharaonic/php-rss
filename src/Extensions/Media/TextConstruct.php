@@ -52,7 +52,7 @@ abstract class TextConstruct extends MediaExtension
                 $this->qualifiedName(),
                 'type',
                 $type,
-                [self::TYPE_PLAIN, self::TYPE_HTML]
+                [self::TYPE_PLAIN, self::TYPE_HTML],
             );
         }
 

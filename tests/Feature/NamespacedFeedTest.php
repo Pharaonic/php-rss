@@ -26,9 +26,7 @@ const ARTICLE = '<article><h1>Giza</h1><p>Code like <code>a[b[0]]>1</code>.</p><
 function geoPoint(float $latitude, float $longitude): Extension
 {
     return new class ($latitude, $longitude) implements Extension {
-        public function __construct(private float $latitude, private float $longitude)
-        {
-        }
+        public function __construct(private float $latitude, private float $longitude) {}
 
         public function prefix(): string
         {
@@ -72,15 +70,15 @@ function namespacedFeed(): Feed
                         ->duration(95)
                         ->title(Title::make('Giza pyramids'))
                         ->description(Description::make('<b>Drone</b> footage')->type(Description::TYPE_HTML))
-                        ->thumbnail(Thumbnail::make('https://cdn.pharaonic.dev/giza.jpg')->width(1200)->height(630))
+                        ->thumbnail(Thumbnail::make('https://cdn.pharaonic.dev/giza.jpg')->width(1200)->height(630)),
                 )
-                ->extension(geoPoint(29.9792, 31.1342))
+                ->extension(geoPoint(29.9792, 31.1342)),
         )
         ->addItem(
             Item::make()
                 ->description('A short note.')
                 ->extension(Creator::make('فريق فرعوني'))
-                ->extension(Thumbnail::make('https://cdn.pharaonic.dev/note.jpg'))
+                ->extension(Thumbnail::make('https://cdn.pharaonic.dev/note.jpg')),
         );
 }
 
@@ -91,7 +89,7 @@ test('declares every namespace once on the root', function (): void {
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" '
         . 'xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" '
         . 'xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#">',
-        $xml
+        $xml,
     );
 
     foreach (['atom', 'dc', 'content', 'media', 'geo'] as $prefix) {
@@ -120,11 +118,11 @@ test('extensions follow core elements in insertion order', function (): void {
 
     $this->assertSame(
         ['title', 'link', 'description', 'atom:link', 'atom:link', 'item', 'item'],
-        $this->childNames($xpath, '/rss/channel')
+        $this->childNames($xpath, '/rss/channel'),
     );
     $this->assertSame(
         ['title', 'link', 'pubDate', 'dc:creator', 'content:encoded', 'media:content', 'geo:lat', 'geo:long'],
-        $this->childNames($xpath, '//item[1]')
+        $this->childNames($xpath, '//item[1]'),
     );
     $this->assertSame(['description', 'dc:creator', 'media:thumbnail'], $this->childNames($xpath, '//item[2]'));
 });

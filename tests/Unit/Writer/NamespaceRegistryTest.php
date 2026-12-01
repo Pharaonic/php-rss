@@ -42,7 +42,7 @@ test('rejects a prefix bound to another uri', function (): void {
     $this->expectException(InvalidElementException::class);
     $this->expectExceptionMessage(
         'The XML namespace prefix "atom" is already bound to "http://www.w3.org/2005/Atom" '
-        . 'and cannot also be bound to "https://example.com/not-atom".'
+        . 'and cannot also be bound to "https://example.com/not-atom".',
     );
 
     $registry->register('atom', 'https://example.com/not-atom');

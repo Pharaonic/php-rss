@@ -48,9 +48,9 @@ function podcastFeed(): Feed
                         ->type('audio/mpeg')
                         ->medium(Content::MEDIUM_AUDIO)
                         ->expression(Content::EXPRESSION_FULL)
-                        ->duration($seconds)
+                        ->duration($seconds),
                 )
-                ->extension(Thumbnail::make(sprintf('https://cdn.pharaonic.dev/podcast/%d.jpg', $number)))
+                ->extension(Thumbnail::make(sprintf('https://cdn.pharaonic.dev/podcast/%d.jpg', $number))),
         );
     }
 
@@ -69,7 +69,7 @@ test('enclosures', function (): void {
 
     $this->assertSame(
         ['https://cdn.pharaonic.dev/podcast/1.mp3', 'https://cdn.pharaonic.dev/podcast/2.mp3'],
-        $this->xpathValues($xpath, '//item/enclosure/@url')
+        $this->xpathValues($xpath, '//item/enclosure/@url'),
     );
     $this->assertSame(['24986239', '31457280'], $this->xpathValues($xpath, '//item/enclosure/@length'));
     $this->assertSame(['audio/mpeg', 'audio/mpeg'], $this->xpathValues($xpath, '//item/enclosure/@type'));
@@ -97,11 +97,11 @@ test('item order and guids', function (): void {
 
     $this->assertSame(
         ['Episode 1: Origins', 'Episode 2: Engineering the future'],
-        $this->xpathValues($xpath, '//item/title')
+        $this->xpathValues($xpath, '//item/title'),
     );
     $this->assertSame(['pharaonic-podcast-1', 'pharaonic-podcast-2'], $this->xpathValues($xpath, '//item/guid'));
     $this->assertSame(
         ['Thu, 01 Oct 2026 18:00:00 +0000', 'Fri, 02 Oct 2026 18:00:00 +0000'],
-        $this->xpathValues($xpath, '//item/pubDate')
+        $this->xpathValues($xpath, '//item/pubDate'),
     );
 });

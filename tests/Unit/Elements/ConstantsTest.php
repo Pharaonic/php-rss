@@ -10,7 +10,7 @@ use Pharaonic\RSS\Elements\Day;
 test('days follow the rss specification', function (): void {
     $this->assertSame(
         ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        Day::all()
+        Day::all(),
     );
 
     $this->assertTrue(Day::isValid(Day::SUNDAY));

@@ -44,7 +44,7 @@ function completeFeed(): Feed
                 ->link('https://pharaonic.dev')
                 ->width(144)
                 ->height(144)
-                ->description('The Pharaonic logo')
+                ->description('The Pharaonic logo'),
         )
         ->rating('(PICS-1.1 "http://www.classify.org/safesurf/" l r (SS~~000 1))')
         ->textInput(TextInput::make('Search', 'Search Pharaonic', 'q', 'https://pharaonic.dev/search'))
@@ -64,7 +64,7 @@ function completeFeed(): Feed
                 ->enclosure(Enclosure::make('https://cdn.pharaonic.dev/podcast/1.mp3', 24986239, 'audio/mpeg'))
                 ->guid(Guid::make('https://pharaonic.dev/podcast/1'))
                 ->publishedAt(new DateTimeImmutable('2026-10-01 18:00:00', new DateTimeZone('+03:00')))
-                ->source(Source::make('Pharaonic Podcast', 'https://pharaonic.dev/podcast/rss.xml'))
+                ->source(Source::make('Pharaonic Podcast', 'https://pharaonic.dev/podcast/rss.xml')),
         );
 }
 

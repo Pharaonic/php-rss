@@ -47,7 +47,7 @@ test('serialization', function (): void {
         Item::make()
             ->title('Post')
             ->category(Category::make('Web & PHP')->domain('https://example.com/tags?a=1&b=2'))
-            ->category('Plain')
+            ->category('Plain'),
     ));
 
     $this->assertXPathValue('Web & PHP', $xpath, '//item/category[1]');

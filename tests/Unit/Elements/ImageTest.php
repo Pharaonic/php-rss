@@ -84,12 +84,12 @@ test('serialization with all fields', function (): void {
             ->link('https://example.com')
             ->width(88)
             ->height(31)
-            ->description('Example logo')
+            ->description('Example logo'),
     ));
 
     $this->assertSame(
         ['url', 'title', 'link', 'width', 'height', 'description'],
-        $this->childNames($xpath, '/rss/channel/image')
+        $this->childNames($xpath, '/rss/channel/image'),
     );
     $this->assertXPathValue('https://example.com/logo.png', $xpath, '/rss/channel/image/url');
     $this->assertXPathValue('Example', $xpath, '/rss/channel/image/title');

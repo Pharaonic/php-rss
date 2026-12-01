@@ -38,20 +38,20 @@ test('writes all attributes in order', function (): void {
             ->type('text/html')
             ->hreflang('ar')
             ->title('النسخة العربية')
-            ->length(1024)
+            ->length(1024),
     );
 
     $this->assertStringContainsString(
         '<atom:link href="https://example.com/feed?a=1&amp;b=2" rel="alternate" type="text/html" '
         . 'hreflang="ar" title="النسخة العربية" length="1024"/>',
-        $xml
+        $xml,
     );
     $this->parse($xml);
 });
 
 test('optional attributes can be removed', function (): void {
     $xpath = $this->extensionXpath(
-        Link::self('https://example.com/rss.xml')->rel(null)->type('')->length(null)
+        Link::self('https://example.com/rss.xml')->rel(null)->type('')->length(null),
     );
 
     $this->assertXPathCount(1, $xpath, '/root/atom:link/@*');

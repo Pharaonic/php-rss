@@ -45,7 +45,7 @@ test('serialization', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->addItem(
         Item::make()
             ->title('Episode')
-            ->enclosure(Enclosure::make('https://example.com/audio.mp3?a=1&b=2', 123456, 'audio/mpeg'))
+            ->enclosure(Enclosure::make('https://example.com/audio.mp3?a=1&b=2', 123456, 'audio/mpeg')),
     ));
 
     $this->assertXPathCount(1, $xpath, '//item/enclosure');

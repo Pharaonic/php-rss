@@ -23,7 +23,7 @@ class InvalidItemException extends RssException
     {
         return new self(
             'Item::guid() received a Guid object and an isPermaLink flag. '
-            . 'Set the flag on the Guid object with Guid::permalink() instead.'
+            . 'Set the flag on the Guid object with Guid::permalink() instead.',
         );
     }
 }

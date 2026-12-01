@@ -17,9 +17,7 @@ final class Day
     public const SATURDAY = 'Saturday';
     public const SUNDAY = 'Sunday';
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * @return list<string>

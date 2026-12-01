@@ -14,9 +14,7 @@ use DateTimeInterface;
  */
 final class DateFormatter
 {
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Format a date, e.g. "Tue, 06 Oct 2026 10:00:00 +0300".

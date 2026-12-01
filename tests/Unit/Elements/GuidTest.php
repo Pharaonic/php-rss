@@ -35,7 +35,7 @@ test('rejects empty values', function (): void {
 
 test('permalink guid omits the default attribute', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->addItem(
-        Item::make()->title('Post')->guid(Guid::make('https://example.com/posts/1'))
+        Item::make()->title('Post')->guid(Guid::make('https://example.com/posts/1')),
     ));
 
     $this->assertXPathValue('https://example.com/posts/1', $xpath, '//item/guid');
@@ -44,7 +44,7 @@ test('permalink guid omits the default attribute', function (): void {
 
 test('non permalink guid writes the attribute', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->addItem(
-        Item::make()->title('Post')->guid(Guid::make('article-123')->permalink(false))
+        Item::make()->title('Post')->guid(Guid::make('article-123')->permalink(false)),
     ));
 
     $this->assertXPathValue('article-123', $xpath, '//item/guid');

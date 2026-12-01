@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.0.3 - Unreleased
+
+### Changed
+
+- **Breaking:** the `Pharaonic\RSS\Support` namespace is removed. `Day` and `CloudProtocol` moved to `Pharaonic\RSS\Elements`; `Xml`, `NamespaceRegistry`, and `DateFormatter` moved to `Pharaonic\RSS\Writer`. There are no aliases; see [UPGRADE.md](UPGRADE.md).
+- Every source file declares `strict_types=1`.
+- The test suite runs on Pest, and the code style is checked with Laravel Pint (PSR-12).
+
+### Compatibility
+
+- PHP 8.0
+
 ## 8.0.2 - 2026-10-08
 
 ### Added

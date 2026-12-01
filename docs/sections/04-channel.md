@@ -79,7 +79,7 @@ Width and height are only written when set. Readers assume 88×31 when they're m
 ### Caching Hints
 
 ```php
-use Pharaonic\RSS\Support\Day;
+use Pharaonic\RSS\Elements\Day;
 
 $feed
     ->ttl(60)                 // readers may cache for 60 minutes
@@ -98,7 +98,7 @@ These two elements are rarely used, but both are supported:
 ```php
 use Pharaonic\RSS\Elements\Cloud;
 use Pharaonic\RSS\Elements\TextInput;
-use Pharaonic\RSS\Support\CloudProtocol;
+use Pharaonic\RSS\Elements\CloudProtocol;
 
 $feed
     ->cloud(Cloud::make('rpc.pharaonic.dev', 443, '/rpc', 'pleaseNotify', CloudProtocol::XML_RPC))

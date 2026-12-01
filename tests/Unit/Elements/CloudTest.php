@@ -62,7 +62,7 @@ test('rejects empty path', function (): void {
 
 test('serialization', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->cloud(
-        Cloud::make('rpc.example.com', 80, '/RPC2', 'myCloud.rssPleaseNotify', CloudProtocol::XML_RPC)
+        Cloud::make('rpc.example.com', 80, '/RPC2', 'myCloud.rssPleaseNotify', CloudProtocol::XML_RPC),
     ));
 
     $this->assertXPathValue('rpc.example.com', $xpath, '/rss/channel/cloud/@domain');

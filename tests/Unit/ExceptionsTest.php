@@ -24,21 +24,21 @@ test('named constructors return their own type', function (): void {
     $this->assertInstanceOf(InvalidElementException::class, InvalidElementException::invalidEnclosureLength(-1));
     $this->assertInstanceOf(
         InvalidElementException::class,
-        InvalidElementException::invalidNamespace('xml', 'urn:x', 'the prefix is reserved by XML')
+        InvalidElementException::invalidNamespace('xml', 'urn:x', 'the prefix is reserved by XML'),
     );
 });
 
 test('messages', function (): void {
     $this->assertSame(
         'An RSS item requires at least a title or a description.',
-        InvalidItemException::missingTitleOrDescription()->getMessage()
+        InvalidItemException::missingTitleOrDescription()->getMessage(),
     );
     $this->assertSame(
         'The RSS item at position 3 requires at least a title or a description.',
-        InvalidItemException::missingTitleOrDescription(3)->getMessage()
+        InvalidItemException::missingTitleOrDescription(3)->getMessage(),
     );
     $this->assertSame(
         'Invalid XML namespace "xml" => "urn:x": the prefix is reserved by XML.',
-        InvalidElementException::invalidNamespace('xml', 'urn:x', 'the prefix is reserved by XML')->getMessage()
+        InvalidElementException::invalidNamespace('xml', 'urn:x', 'the prefix is reserved by XML')->getMessage(),
     );
 });

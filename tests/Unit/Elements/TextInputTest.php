@@ -38,12 +38,12 @@ test('all fields are required', function (string $title, string $description, st
 
 test('serialization', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->textInput(
-        TextInput::make('Search', 'Search the archive', 'q', 'https://example.com/search')
+        TextInput::make('Search', 'Search the archive', 'q', 'https://example.com/search'),
     ));
 
     $this->assertSame(
         ['title', 'description', 'name', 'link'],
-        $this->childNames($xpath, '/rss/channel/textInput')
+        $this->childNames($xpath, '/rss/channel/textInput'),
     );
     $this->assertXPathValue('Search', $xpath, '/rss/channel/textInput/title');
     $this->assertXPathValue('Search the archive', $xpath, '/rss/channel/textInput/description');

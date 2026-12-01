@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS;
 
 use DateTimeImmutable;
@@ -7,11 +9,11 @@ use DateTimeInterface;
 use Pharaonic\RSS\Contracts\Extension;
 use Pharaonic\RSS\Elements\Category;
 use Pharaonic\RSS\Elements\Cloud;
+use Pharaonic\RSS\Elements\Day;
 use Pharaonic\RSS\Elements\Image;
 use Pharaonic\RSS\Elements\TextInput;
 use Pharaonic\RSS\Exceptions\InvalidFeedException;
 use Pharaonic\RSS\Exceptions\RssException;
-use Pharaonic\RSS\Support\Day;
 use Pharaonic\RSS\Writer\RssWriter;
 
 /**

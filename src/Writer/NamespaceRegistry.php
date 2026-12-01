@@ -1,6 +1,8 @@
 <?php
 
-namespace Pharaonic\RSS\Support;
+declare(strict_types=1);
+
+namespace Pharaonic\RSS\Writer;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
 

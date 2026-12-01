@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Extensions\DublinCore;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
-use Pharaonic\RSS\Support\Xml;
+use Pharaonic\RSS\Writer\Xml;
 use XMLWriter;
 
 /**

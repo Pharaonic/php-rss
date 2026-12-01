@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Contracts;
 
 use Pharaonic\RSS\Exceptions\RssException;
@@ -13,7 +15,7 @@ use XMLWriter;
  * An extension therefore only writes prefixed element names such as
  * "atom:link"; it must not declare its namespace itself.
  *
- * Use the helpers in Pharaonic\RSS\Support\Xml to write text, attributes,
+ * Use the helpers in Pharaonic\RSS\Writer\Xml to write text, attributes,
  * and CDATA safely.
  */
 interface Extension

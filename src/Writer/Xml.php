@@ -1,6 +1,8 @@
 <?php
 
-namespace Pharaonic\RSS\Support;
+declare(strict_types=1);
+
+namespace Pharaonic\RSS\Writer;
 
 use Pharaonic\RSS\Exceptions\InvalidElementException;
 use XMLWriter;
@@ -25,9 +27,7 @@ final class Xml
      */
     private const NC_NAME = '/^[\p{L}_][\p{L}\p{N}_.\-]*$/u';
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Whether the value is valid UTF-8 made only of characters allowed in XML 1.0.

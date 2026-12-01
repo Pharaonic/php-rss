@@ -26,12 +26,11 @@ Every class lives under the `Pharaonic\RSS` namespace:
 | Namespace | Contains |
 | --- | --- |
 | `Pharaonic\RSS` | `Feed`, `Item` |
-| `Pharaonic\RSS\Elements` | `Category`, `Guid`, `Enclosure`, `Image`, `Source`, `Cloud`, `TextInput` |
+| `Pharaonic\RSS\Elements` | `Category`, `Guid`, `Enclosure`, `Image`, `Source`, `Cloud`, `TextInput`, `Day`, `CloudProtocol` |
 | `Pharaonic\RSS\Extensions\*` | Atom, Content, Dublin Core, and Media RSS elements |
 | `Pharaonic\RSS\Contracts` | `Extension` |
-| `Pharaonic\RSS\Support` | `Day`, `CloudProtocol`, `DateFormatter`, `Xml`, `NamespaceRegistry` |
 | `Pharaonic\RSS\Exceptions` | `RssException` and its subclasses |
-| `Pharaonic\RSS\Writer` | `RssWriter` |
+| `Pharaonic\RSS\Writer` | `RssWriter`, `Xml`, `NamespaceRegistry`, `DateFormatter` |
 
 :::success Installation Complete
 You're all set! Head to [Basic Usage](#basic-usage) to build your first feed.

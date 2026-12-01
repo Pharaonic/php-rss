@@ -1,12 +1,12 @@
 ## Upgrade Guide
 
-Every release is listed with its changes in the [changelog](https://github.com/Pharaonic/php-rss/blob/8.0.x/CHANGELOG.md).
+Every release is listed with its changes in the [changelog](https://github.com/Pharaonic/php-rss/blob/8.4.x/CHANGELOG.md).
 
-### From 8.0.2 to 8.0.3
+### From 8.4.1 to 8.4.2
 
-8.0.3 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
+8.4.2 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
 
-| 8.0.2 | 8.0.3 |
+| 8.4.1 | 8.4.2 |
 | --- | --- |
 | `Pharaonic\RSS\Support\Day` | `Pharaonic\RSS\Elements\Day` |
 | `Pharaonic\RSS\Support\CloudProtocol` | `Pharaonic\RSS\Elements\CloudProtocol` |

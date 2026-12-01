@@ -1,5 +1,23 @@
 # Upgrade Guide
 
+## From 8.2.1 to 8.2.2
+
+8.2.2 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
+
+| 8.2.1 | 8.2.2 |
+| --- | --- |
+| `Pharaonic\RSS\Support\Day` | `Pharaonic\RSS\Elements\Day` |
+| `Pharaonic\RSS\Support\CloudProtocol` | `Pharaonic\RSS\Elements\CloudProtocol` |
+| `Pharaonic\RSS\Support\Xml` | `Pharaonic\RSS\Writer\Xml` |
+| `Pharaonic\RSS\Support\NamespaceRegistry` | `Pharaonic\RSS\Writer\NamespaceRegistry` |
+| `Pharaonic\RSS\Support\DateFormatter` | `Pharaonic\RSS\Writer\DateFormatter` |
+
+There are no aliases for the old names, so update your imports. Behavior is unchanged.
+
+## From 8.0.0 to 8.0.1
+
+Replace `Pharaonic\Rss\` with `Pharaonic\RSS\` in your imports.
+
 ## From 1.x
 
 The package was rebuilt from scratch. The old `RSS` and `RSSItem` classes are gone, and there is no compatibility layer. Most feeds can be migrated in a few minutes with the table and examples below.

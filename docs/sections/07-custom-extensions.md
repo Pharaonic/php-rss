@@ -17,7 +17,7 @@ interface Extension
 
 ### Writing Values Safely
 
-`XMLWriter` copies invalid UTF-8 and XML control characters into the output as they are. Use the helpers in `Pharaonic\RSS\Support\Xml` to keep the document well-formed:
+`XMLWriter` copies invalid UTF-8 and XML control characters into the output as they are. Use the helpers in `Pharaonic\RSS\Writer\Xml` to keep the document well-formed:
 
 | Helper | Writes |
 | --- | --- |
@@ -28,13 +28,21 @@ interface Extension
 
 Each one throws an `InvalidElementException` instead of writing an invalid value.
 
+To check a value without writing it:
+
+| Helper | Returns |
+| --- | --- |
+| `Xml::isValidText($value)` | `true` when the value is valid UTF-8 with only XML 1.0 characters |
+| `Xml::assertValidText($value, $context)` | Nothing; throws an `InvalidElementException` naming `$context` when the value is invalid |
+| `Xml::isNcName($name)` | `true` when the name is a valid unprefixed XML name, usable as a prefix or local name |
+
 ### Example: GeoRSS Point
 
 ```php title="src/Rss/GeoPoint.php"
 namespace App\Rss;
 
 use Pharaonic\RSS\Contracts\Extension;
-use Pharaonic\RSS\Support\Xml;
+use Pharaonic\RSS\Writer\Xml;
 use XMLWriter;
 
 final class GeoPoint implements Extension
@@ -77,7 +85,7 @@ One extension class can write several elements. This one writes any set of iTune
 namespace App\Rss;
 
 use Pharaonic\RSS\Contracts\Extension;
-use Pharaonic\RSS\Support\Xml;
+use Pharaonic\RSS\Writer\Xml;
 use XMLWriter;
 
 final class Itunes implements Extension

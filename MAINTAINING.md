@@ -27,7 +27,7 @@ One branch per PHP minor, from `8.0.x` to `8.6.x`. Each line requires exactly it
 ## Recorded compatibility decisions
 
 - 8.0.1 changed the root namespace from `Pharaonic\Rss` back to `Pharaonic\RSS` in a patch release. Accepted as a one-off exception: 8.0.0 was live for minutes and the change restored the 1.x namespace. No alias.
-- 8.0.3 and 8.6.0 remove the `Support` namespace without aliases (owner decision, 2026-12-01): `Day` and `CloudProtocol` moved to `Elements`, `Xml`, `NamespaceRegistry` and `DateFormatter` to `Writer`. The upgrade guide lists the replacements.
+- 8.0.3, the 8.1–8.5 patch releases and 8.6.0 remove the `Support` namespace without aliases (owner decision, 2026-12-01): `Day` and `CloudProtocol` moved to `Elements`, `Xml`, `NamespaceRegistry` and `DateFormatter` to `Writer`. The upgrade guide lists the replacements.
 
 ## Branch notes
 

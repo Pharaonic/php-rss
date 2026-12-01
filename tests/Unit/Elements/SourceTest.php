@@ -31,7 +31,7 @@ test('rejects empty title', function (): void {
 
 test('serialization', function (): void {
     $xpath = $this->feedXpath($this->minimalFeed()->addItem(
-        Item::make()->title('Post')->source(Source::make('PHP & News', 'https://example.com/rss.xml'))
+        Item::make()->title('Post')->source(Source::make('PHP & News', 'https://example.com/rss.xml')),
     ));
 
     $this->assertXPathValue('PHP & News', $xpath, '//item/source');

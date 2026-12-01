@@ -23,12 +23,12 @@ test('writes only the url by default', function (): void {
 
 test('writes all attributes', function (): void {
     $xml = $this->renderExtension(
-        Thumbnail::make('https://example.com/image.jpg')->width(1200)->height(630)->time('12:05:01.123')
+        Thumbnail::make('https://example.com/image.jpg')->width(1200)->height(630)->time('12:05:01.123'),
     );
 
     $this->assertStringContainsString(
         '<media:thumbnail url="https://example.com/image.jpg" width="1200" height="630" time="12:05:01.123"/>',
-        $xml
+        $xml,
     );
 });
 

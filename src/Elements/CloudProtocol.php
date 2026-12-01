@@ -13,9 +13,7 @@ final class CloudProtocol
     public const SOAP = 'soap';
     public const HTTP_POST = 'http-post';
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * @return list<string>

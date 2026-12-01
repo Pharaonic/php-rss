@@ -52,7 +52,7 @@ test('structure', function (): void {
     $this->assertXPathValue(
         '<p>A modern <strong>RSS 2.0</strong> generator for PHP.</p>',
         $xpath,
-        '//item[1]/description'
+        '//item[1]/description',
     );
     $this->assertXPathValue('Tue, 06 Oct 2026 10:00:00 +0300', $xpath, '//item[1]/pubDate');
     $this->assertXPathValue('false', $xpath, '//item[2]/guid/@isPermaLink');

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Writer;
 
 use Pharaonic\RSS\Contracts\Extension;
@@ -15,9 +17,6 @@ use Pharaonic\RSS\Exceptions\InvalidItemException;
 use Pharaonic\RSS\Exceptions\RssException;
 use Pharaonic\RSS\Feed;
 use Pharaonic\RSS\Item;
-use Pharaonic\RSS\Support\DateFormatter;
-use Pharaonic\RSS\Support\NamespaceRegistry;
-use Pharaonic\RSS\Support\Xml;
 use XMLWriter;
 
 /**

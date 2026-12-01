@@ -99,7 +99,7 @@ test('all fields in specification order', function (): void {
             'title', 'link', 'description', 'author', 'category', 'comments', 'enclosure', 'guid', 'pubDate',
             'source',
         ],
-        $this->childNames($xpath, '//item')
+        $this->childNames($xpath, '//item'),
     );
     $this->assertXPathValue('author@example.com (Author)', $xpath, '//item/author');
     $this->assertXPathValue('https://example.com/posts/1#comments', $xpath, '//item/comments');
@@ -210,7 +210,7 @@ test('html description is escaped', function (): void {
     $this->assertStringContainsString(
         '<description>&lt;p&gt;Hello &lt;a href=&quot;https://example.com?a=1&amp;b=2&quot;&gt;'
         . 'world&lt;/a&gt;&lt;/p&gt;</description>',
-        $xml
+        $xml,
     );
     $this->assertXPathValue($html, $this->xpath($xml), '//item/description');
 });
@@ -224,7 +224,7 @@ test('extensions are written after core elements in insertion order', function (
     $this->assertSame([$creator, $encoded], $item->getExtensions());
     $this->assertSame(
         ['title', 'link', 'dc:creator', 'content:encoded'],
-        $this->childNames($this->itemXpath($item), '//item')
+        $this->childNames($this->itemXpath($item), '//item'),
     );
 });
 

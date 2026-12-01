@@ -19,9 +19,7 @@ use XMLWriter;
 function extension(string $prefix, string $uri, string $element = 'value'): Extension
 {
     return new class ($prefix, $uri, $element) implements Extension {
-        public function __construct(private string $prefix, private string $uri, private string $element)
-        {
-        }
+        public function __construct(private string $prefix, private string $uri, private string $element) {}
 
         public function prefix(): string
         {
@@ -66,7 +64,7 @@ test('pretty output is the default', function (): void {
         XML,
         $this->minimalFeed()
             ->addItem(Item::make()->title('PHP Hijri released')->description('A new release is available.'))
-            ->toXml()
+            ->toXml(),
     );
 });
 
@@ -78,7 +76,7 @@ test('compact output', function (): void {
         . '<rss version="2.0"><channel><title>Pharaonic</title><link>https://pharaonic.dev</link>'
         . '<description>Rooted in History. Engineering the Future.</description>'
         . '<item><title>Post</title></item></channel></rss>' . "\n",
-        (new RssWriter(false))->write($feed)
+        (new RssWriter(false))->write($feed),
     );
     $this->assertSame((new RssWriter(false))->write($feed), $feed->toXml(false));
 });
@@ -106,7 +104,7 @@ test('declares each namespace once on the root in discovery order', function ():
             Item::make()
                 ->title('A')
                 ->extension(Creator::make('One'))
-                ->extension(Thumbnail::make('https://e.com/1.jpg'))
+                ->extension(Thumbnail::make('https://e.com/1.jpg')),
         )
         ->addItem(Item::make()->title('B')->extension(Creator::make('Two'))->extension(Encoded::make('<p>B</p>')));
 
@@ -115,7 +113,7 @@ test('declares each namespace once on the root in discovery order', function ():
     $this->assertStringContainsString(
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" '
         . 'xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
-        $xml
+        $xml,
     );
     $this->assertSame(1, substr_count($xml, 'xmlns:dc='));
     $this->assertSame(4, substr_count($xml, 'xmlns:'));
@@ -130,13 +128,13 @@ test('feed extensions are written before items', function (): void {
 
     $this->assertSame(
         ['title', 'link', 'description', 'atom:link', 'item'],
-        $this->childNames($this->feedXpath($feed), '/rss/channel')
+        $this->childNames($this->feedXpath($feed), '/rss/channel'),
     );
 });
 
 test('custom extension namespace is declared', function (): void {
     $feed = $this->minimalFeed()->addItem(
-        Item::make()->title('Post')->extension(extension('custom', 'https://example.com/ns/custom'))
+        Item::make()->title('Post')->extension(extension('custom', 'https://example.com/ns/custom')),
     );
 
     $xml = $feed->toXml();
@@ -154,7 +152,7 @@ test('conflicting namespace prefixes are rejected', function (): void {
 
     $this->expectException(InvalidElementException::class);
     $this->expectExceptionMessage(
-        'The XML namespace prefix "atom" is already bound to "http://www.w3.org/2005/Atom"'
+        'The XML namespace prefix "atom" is already bound to "http://www.w3.org/2005/Atom"',
     );
 
     $feed->toXml();

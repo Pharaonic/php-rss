@@ -1,8 +1,30 @@
-## Upgrading from 1.x
+## Upgrade Guide
+
+Every release is listed with its changes in the [changelog](https://github.com/Pharaonic/php-rss/blob/8.1.x/CHANGELOG.md).
+
+### From 8.1.1 to 8.1.2
+
+8.1.2 removes the `Pharaonic\RSS\Support` namespace. Its classes moved, with the same names and members:
+
+| 8.1.1 | 8.1.2 |
+| --- | --- |
+| `Pharaonic\RSS\Support\Day` | `Pharaonic\RSS\Elements\Day` |
+| `Pharaonic\RSS\Support\CloudProtocol` | `Pharaonic\RSS\Elements\CloudProtocol` |
+| `Pharaonic\RSS\Support\Xml` | `Pharaonic\RSS\Writer\Xml` |
+| `Pharaonic\RSS\Support\NamespaceRegistry` | `Pharaonic\RSS\Writer\NamespaceRegistry` |
+| `Pharaonic\RSS\Support\DateFormatter` | `Pharaonic\RSS\Writer\DateFormatter` |
+
+There are no aliases for the old names, so update your imports. Custom extensions that use `Support\Xml` need `use Pharaonic\RSS\Writer\Xml;`. Behavior is unchanged.
+
+### From 8.0.0 to 8.0.1
+
+8.0.1 restored the 1.x root namespace. Replace `Pharaonic\Rss\` with `Pharaonic\RSS\` in your imports.
+
+### From 1.x
 
 The package was rebuilt from scratch. The old `RSS` and `RSSItem` classes are gone and there is no compatibility layer, but most feeds migrate in a few minutes.
 
-### Class and Method Map
+#### Class and Method Map
 
 | 1.x | Current |
 | --- | --- |
@@ -23,7 +45,7 @@ The package was rebuilt from scratch. The old `RSS` and `RSSItem` classes are go
 | `RSSItem::setPublished(string)` | `Item::publishedAt(DateTimeInterface)` |
 | `RSS::render()` / `(string) $rss` | `Feed::toXml()` |
 
-### Before and After
+#### Before and After
 
 - ===1.x
 
@@ -76,7 +98,7 @@ The package was rebuilt from scratch. The old `RSS` and `RSSItem` classes are go
   echo $feed->toXml();
   ```
 
-### Behavior Changes to Review
+#### Behavior Changes to Review
 
 - **No HTTP headers.** `render()` sent `Content-Type: text/xml`. `toXml()` only returns a string, so send the header from your application.
 - **No implicit values.** 1.x always wrote a `<generator>` and defaulted `<pubDate>` to the current time. Call `generator()` and `publishedAt()` if you need them.

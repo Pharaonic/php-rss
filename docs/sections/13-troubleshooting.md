@@ -42,4 +42,4 @@ You passed both a `Guid` object and the second argument. Use either `guid('id', 
 
 ### "Call to undefined method … setTitle()"
 
-You're calling the 1.x API. Setters lost their `set` prefix and the classes were renamed. See [Upgrading from 1.x](#upgrade).
+You're calling the 1.x API. Setters lost their `set` prefix and the classes were renamed. See [Upgrading from 1.x](#upgrade-guide).

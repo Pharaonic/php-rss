@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Exceptions;
 
 /**
@@ -20,7 +22,7 @@ class InvalidFeedException extends RssException
     public static function missingDescription(): self
     {
         return new self(
-            'The RSS channel requires a non-empty description. Call Feed::description() before serializing.'
+            'The RSS channel requires a non-empty description. Call Feed::description() before serializing.',
         );
     }
 
@@ -42,7 +44,7 @@ class InvalidFeedException extends RssException
         return new self(sprintf(
             'An RSS skip day must be one of [%s], "%s" given.',
             implode(', ', $allowed),
-            $day
+            $day,
         ));
     }
 }

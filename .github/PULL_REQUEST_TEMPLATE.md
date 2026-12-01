@@ -1,19 +1,15 @@
 ## Summary
 
-<!-- What does this pull request change, and why? Link related issues (e.g. "Closes #12"). -->
+Explain what changed and why.
 
-## Type of change
+## Changes
 
-- [ ] Bug fix
-- [ ] New feature or extension
-- [ ] Refactoring (no behavior change)
-- [ ] Documentation
-- [ ] Breaking change
+Describe the meaningful implementation or API changes.
 
-## Checklist
+## Compatibility
 
-- [ ] The pull request targets the correct version branch (e.g. `8.1.x`).
-- [ ] Tests cover the change and `composer check` passes.
-- [ ] The source stays compatible with the branch's PHP version.
-- [ ] `/docs` is updated if the public API or usage changed.
-- [ ] `CHANGELOG.md` is updated under `Unreleased`.
+Describe compatibility or deprecation impact when relevant.
+
+## Notes
+
+Add reviewer context only when useful.

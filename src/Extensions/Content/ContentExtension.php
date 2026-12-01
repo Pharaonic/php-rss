@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\RSS\Extensions\Content;
 
 use Pharaonic\RSS\Contracts\Extension;

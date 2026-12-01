@@ -1,102 +1,39 @@
 # Contributing
 
-Contributions are welcome. Please follow the workflow below before opening a pull request.
+Thanks for contributing to this Pharaonic package.
 
-## Setup
+## Branches
 
-Fork the repository, then clone your fork:
+Each supported PHP minor has its own release line: `8.0.x`, `8.1.x`, and so on. A line only uses syntax and APIs available on its PHP version. `develop` follows the newest line.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/php-rss.git
-cd php-rss
-composer install
-```
+Open fixes against the oldest affected line; maintainers port them to the other lines.
 
-Add the original repository as `upstream`:
+## Before coding
 
-```bash
-git remote add upstream https://github.com/Pharaonic/php-rss.git
-```
+- Target the correct supported runtime branch.
+- Keep changes focused.
+- Prefer native PHP capabilities over new abstractions/dependencies.
+- Preserve public compatibility unless the change explicitly targets an approved breaking line.
 
-## Choose the target branch
+## Local quality gate
 
-Each PHP version has its own branch. Use the branch matching the PHP version you want to support:
-
-```text
-8.0.x → PHP 8.0
-8.1.x → PHP 8.1
-8.2.x → PHP 8.2
-8.3.x → PHP 8.3
-8.4.x → PHP 8.4
-```
-
-Example:
+Install dependencies and run:
 
 ```bash
-git checkout 8.4.x
-git pull upstream 8.4.x
-```
-
-## Create a working branch
-
-Create a branch from the target version branch:
-
-```bash
-git checkout -b fix/escape-cloud-path
-```
-
-Recommended prefixes:
-
-```text
-feature/
-fix/
-refactor/
-test/
-docs/
-```
-
-## Make your changes
-
-- Keep each change focused.
-- Add or update tests for every behavior change. Assert on the generated XML (XPath) rather than on getters alone.
-- Keep the source compatible with the branch's PHP version. On `8.4.x`, do not use the pipe operator (`|>`), `clone` with properties, `#[\NoDiscard]`, `array_first()`/`array_last()`, or any other feature added after PHP 8.4.
-- New namespaced elements belong in `src/Extensions/` as `Extension` implementations; do not add extension-specific methods to `Feed` or `Item`.
-- Update `README.md` when the public API or usage changes.
-- Update `CHANGELOG.md` under `Unreleased`.
-
-## Backward compatibility
-
-Minor and patch releases must not break the public API: `Feed`, `Item`, the classes in `Elements`, `Extensions`, `Exceptions`, `Support`, the `Extension` contract, and `RssWriter`. Breaking changes are reserved for a new major version. Discuss them in an issue before opening a pull request.
-
-## Run checks
-
-Before opening a pull request:
-
-```bash
-composer validate --strict
 composer check
 ```
 
-`composer check` runs the code style check (`composer lint`), static analysis (`composer analyse`), and the test suite (`composer test`). All checks must pass. `composer format` fixes most code style issues automatically.
+The package expects formatting, static analysis, tests, Composer validation, and security audit to pass.
 
-## Push and open a pull request
+## Package notes
 
-```bash
-git push origin fix/escape-cloud-path
-```
+- Add or update tests for every behavior change. Assert on the generated XML (XPath) rather than on getters alone.
+- On `8.4.x`, do not use syntax or APIs added after PHP 8.4.
+- New namespaced elements belong in `src/Extensions/` as `Extension` implementations; do not add extension-specific methods to `Feed` or `Item`.
+- Update the documentation in `docs/` and `CHANGELOG.md` when the public API or behavior changes.
 
-Open the pull request against the same version branch you started from:
+## Pull requests
 
-```text
-fix/escape-cloud-path
-        ↓
-      8.4.x
-```
+Keep the PR focused and explain what changed and why. Public API additions should be deliberate and small.
 
-Do not submit the same change to multiple version branches unless requested.
-
-## Security
-
-Do not report security vulnerabilities through public issues.
-
-See [SECURITY.md](SECURITY.md).
+Security vulnerabilities must follow `SECURITY.md`, not a public PR or issue.

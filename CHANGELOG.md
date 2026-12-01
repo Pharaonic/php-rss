@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 8.6.0 - Unreleased
+## 8.6.0 - 2026-12-01
 
 The PHP 8.6 line of the package, with the API of 8.5.1 except for the moved `Support` classes. See [UPGRADE.md](UPGRADE.md).
 
